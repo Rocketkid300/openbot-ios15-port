@@ -1,6 +1,5 @@
 import AppIntents
 import Foundation
-import OpenBotShortcuts
 
 #if canImport(OpenBotShortcuts)
   internal import OpenBotShortcuts
