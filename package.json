@@ -697,6 +697,7 @@
   "patchedDependencies": {
     "lucide-solid@1.33.0": "patches/lucide-solid@1.33.0.patch",
     "expo-router@55.0.18": "patches/expo-router@55.0.18.patch",
+    "@legendapp/list@3.7.2": "patches/@legendapp%2Flist@3.7.2.patch",
     "@kobalte/core@2.0.0-alpha.0": "patches/@kobalte%2Fcore@2.0.0-alpha.0.patch",
     "dmg-builder@26.18.0": "patches/dmg-builder@26.18.0.patch",
     "solid-recharts@1.0.1": "patches/solid-recharts@1.0.1.patch",
