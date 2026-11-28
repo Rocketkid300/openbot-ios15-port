@@ -1,4 +1,4 @@
-import { KeyboardAwareLegendList } from "@legendapp/list/keyboard";
+import { LegendList as KeyboardAwareLegendList } from "@legendapp/list/react-native";
 import type { AnchoredEndSpaceConfig } from "@legendapp/list/react-native";
 import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
 import { expandAttachmentReferences } from "@openbot/contracts/attachment-references";
