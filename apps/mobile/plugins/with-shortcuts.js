@@ -18,7 +18,7 @@ const { buildPage } = require("./with-share-target");
 // the session of the share extension. `with-share-target.js` adds both entitlements, so this plugin adds none.
 
 const SOURCE_DIRECTORY = path.join(__dirname, "shortcuts");
-const SOURCES = ["ShortcutData.swift", "ShortcutIntents.swift", "ShortcutSend.swift", "ShortcutSnippets.swift", "DiagnosticExceptions.swift"];
+const SOURCES = ["ShortcutData.swift", "ShortcutIntents.swift", "ShortcutSend.swift", "ShortcutSnippets.swift", "DiagnosticExceptions.m"];
 const SENDER = path.join(__dirname, "share-extension", "ShareSender.swift");
 const PAGE = "share-sender.html";
 
