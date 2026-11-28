@@ -278,11 +278,9 @@ async function mobileEmailRequest(
       undefined,
       timeoutMs,
     );
-  } catch (error) {
-    // DIAGNOSTIC BUILD: show the underlying error so the cause is visible on the phone.
-    const detail = error instanceof Error ? error.message : String(error);
+  } catch {
     throw new MobileEmailSignInError(
-      `${currentText().t("mobile.auth.error.accountServiceUnreachable")} (${detail})`,
+      currentText().t("mobile.auth.error.accountServiceUnreachable"),
       "auth_api_unavailable",
     );
   }

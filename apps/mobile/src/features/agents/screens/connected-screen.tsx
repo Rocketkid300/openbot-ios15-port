@@ -376,26 +376,6 @@ export function ConnectedScreen({ variant = "screen" }: { variant?: "screen" | "
   const agents = useMobileWorkspaceSelector((current) => current.agents);
   const activeAgents = useMobileWorkspaceSelector((current) => current.activeAgents);
   const activeServer = useMobileWorkspaceSelector((current) => current.activeServer);
-  // DIAGNOSTIC BUILD: send the server connection state to the test receiver on the Mac/PC. Revert after the fix.
-  useEffect(() => {
-    const payload = JSON.stringify({
-      state: activeServer?.state ?? null,
-      phase: activeServer?.recoveryStatus?.phase ?? null,
-      message: activeServer?.connectionMessage ?? null,
-      failure: activeServer?.connectionFailure ?? null,
-      connecting: activeServer?.initialConnectionPending ?? null,
-      at: Date.now(),
-    });
-    void fetch("http://192.168.1.13:8787/diag", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload }).catch(
-      (error: unknown) => {
-        void fetch("http://192.168.1.13:8787/diag", {
-          method: "POST",
-          headers: { "Content-Type": "text/plain" },
-          body: `send failed: ${error instanceof Error ? error.message : String(error)} | ${payload}`,
-        }).catch(() => undefined);
-      },
-    );
-  }, [activeServer?.state, activeServer?.recoveryStatus?.phase, activeServer?.connectionMessage]);
   const hiddenAgents = useMobileWorkspaceSelector((current) => current.hiddenAgents);
   const markAllRead = useMobileWorkspaceSelector((current) => current.markAllRead);
   const pinnedAgentIds = useMobileWorkspaceSelector((current) => current.pinnedAgentIds);
@@ -1049,10 +1029,6 @@ export function ConnectedScreen({ variant = "screen" }: { variant?: "screen" | "
                           <Typography.Heading type="h4">{t("mobile.agent.home.waiting")}</Typography.Heading>
                           <Typography.Paragraph align="center" className="text-text-secondary">
                             {t("mobile.agent.home.waitingBody")}
-                          </Typography.Paragraph>
-                          {/* DIAGNOSTIC BUILD: show why the server is not connected. Revert after the fix. */}
-                          <Typography.Paragraph align="center" className="text-text-secondary">
-                            {`[diag] state=${activeServer?.state ?? "none"} phase=${activeServer?.recoveryStatus?.phase ?? "none"} msg=${activeServer?.connectionMessage ?? "none"} failure=${activeServer?.connectionFailure ? JSON.stringify(activeServer.connectionFailure).slice(0, 300) : "none"}`}
                           </Typography.Paragraph>
                         </View>
                       </View>

@@ -71,27 +71,6 @@ import { queryClient } from "@/shared/lib/query-client";
 import { useText } from "@/shared/lib/text";
 import { untilForeground } from "@/shared/lib/until-foreground";
 import { SplashContentReadyContext, useSplashGate } from "@/shared/lib/use-splash-gate";
-// DIAGNOSTIC BUILD: send JavaScript errors to the local test receiver. Revert after the fix.
-{
-  const globalWithUtils = globalThis as unknown as {
-    ErrorUtils?: {
-      getGlobalHandler?: () => (error: unknown, fatal?: boolean) => void;
-      setGlobalHandler: (handler: (error: unknown, fatal?: boolean) => void) => void;
-    };
-  };
-  const previous = globalWithUtils.ErrorUtils?.getGlobalHandler?.();
-  globalWithUtils.ErrorUtils?.setGlobalHandler((error: unknown, fatal?: boolean) => {
-    const text = error instanceof Error ? `${error.name}: ${error.message}\n${error.stack ?? ""}` : String(error);
-    void fetch("http://192.168.1.13:8787/diag", {
-      method: "POST",
-      headers: { "Content-Type": "text/plain" },
-      body: `JS ERROR fatal=${String(fatal)}\n${text}`.slice(0, 4000),
-    }).catch(() => undefined);
-    previous?.(error, fatal);
-  });
-}
-
-
 
 export const unstable_settings = {
   anchor: "index",
