@@ -1,3 +1,4 @@
+import OpenBotShortcuts
 import UIKit
 
 #if canImport(OpenBotShortcuts)
