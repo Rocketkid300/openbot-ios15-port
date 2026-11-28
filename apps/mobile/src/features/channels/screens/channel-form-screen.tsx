@@ -1,6 +1,6 @@
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import { type ChannelDraft, type ChannelSummary, canAdministerServer, isChannelDraft } from "@openbot/contracts/ipc";
-import { usePreventRemove } from "@react-navigation/native";
+import { usePreventRemoveWithRepeat } from "@/shared/lib/prevent-remove";
 import * as Crypto from "expo-crypto";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
@@ -129,7 +129,7 @@ function ChannelForm({
   const agentsById = useMemo(() => new Map(choices.map((agent) => [agent.id, agent])), [choices]);
   const disabled = saving || !available || finished || Boolean(channel?.archived);
   const [discarding, setDiscarding] = useState(false);
-  usePreventRemove(!discarding && !finished && (dirty || saving), ({ repeat }) => {
+  usePreventRemoveWithRepeat(!discarding && !finished && (dirty || saving), ({ repeat }) => {
     if (lock.current) return;
     void haptics.notification("warning");
     const text = currentText();

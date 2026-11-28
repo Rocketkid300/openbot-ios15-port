@@ -1,4 +1,4 @@
-import { usePreventRemove } from "@react-navigation/native";
+import { usePreventRemoveWithRepeat } from "@/shared/lib/prevent-remove";
 import { useState } from "react";
 import { Alert } from "react-native";
 import { haptics } from "@/shared/lib/haptics";
@@ -18,7 +18,7 @@ export function useDiscardGuard(
 ): void {
   const { t } = useText();
   const [discarding, setDiscarding] = useState(false);
-  usePreventRemove(!discarding && active, ({ repeat }) => {
+  usePreventRemoveWithRepeat(!discarding && active, ({ repeat }) => {
     const discard = () => {
       setDiscarding(true);
       repeat();

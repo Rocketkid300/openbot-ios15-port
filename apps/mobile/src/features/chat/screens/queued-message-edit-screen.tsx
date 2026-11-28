@@ -1,6 +1,6 @@
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import { usePreventRemove } from "@react-navigation/native";
+import { usePreventRemoveWithRepeat } from "@/shared/lib/prevent-remove";
 import { router, useLocalSearchParams } from "expo-router";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
@@ -95,7 +95,7 @@ export function QueuedMessageEditScreen() {
     },
     [queue, exitAfter],
   );
-  usePreventRemove(Boolean(edit) && !leaving, ({ repeat }) => {
+  usePreventRemoveWithRepeat(Boolean(edit) && !leaving, ({ repeat }) => {
     const go = repeat;
     const release = () =>
       releaseThenExit(go, () => {
