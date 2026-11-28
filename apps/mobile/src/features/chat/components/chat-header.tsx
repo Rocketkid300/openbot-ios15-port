@@ -380,9 +380,16 @@ export const ChatHeader = memo(function ChatHeader({
           />
         </Stack.Toolbar>
         {verticalBar ? null : (
-          <View className="flex-row" style={{ height: NATIVE_BAR_HEIGHT }}>
-            {accessibilityHidden ? null : titlePill}
-          </View>
+          <Stack.Screen
+            options={{
+              title: "",
+              headerTitle: () => (
+                <View className="flex-row" style={{ height: NATIVE_BAR_HEIGHT }}>
+                  {accessibilityHidden ? null : titlePill}
+                </View>
+              ),
+            }}
+          />
         )}
         <Stack.Toolbar placement="right">
           {deleteAction ? (
