@@ -472,6 +472,7 @@
   "patchedDependencies": {
     "@expo/cli@55.0.37": "patches/@expo%2Fcli@55.0.37.patch",
     "react-native-reserved-regions@0.2.0": "patches/react-native-reserved-regions@0.2.0.patch",
+    "@legendapp/list@3.7.2": "patches/@legendapp%2Flist@3.7.2.patch",
     "expo-image@55.0.11": "patches/expo-image@55.0.11.patch",
     "@kobalte/core@2.0.0-alpha.0": "patches/@kobalte%2Fcore@2.0.0-alpha.0.patch",
     "react-native-reanimated@4.2.1": "patches/react-native-reanimated@4.2.1.patch",
