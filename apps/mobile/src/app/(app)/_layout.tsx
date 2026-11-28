@@ -104,6 +104,7 @@ function AuthenticatedStack() {
     headerBackVisible: false,
     scrollEdgeEffects: { top: "hidden" },
     title: "",
+    headerTitle: () => null,
   } as const;
   const largeTitlePage = {
     animation: pushAnimation,
@@ -111,6 +112,7 @@ function AuthenticatedStack() {
     headerTransparent: true,
     scrollEdgeEffects: { top: "hidden", bottom: "soft" },
     title: "",
+    headerTitle: () => null,
   } as const;
   const chatPage = {
     animation: chatAnimation,
@@ -336,7 +338,7 @@ function AuthenticatedStack() {
           ...(isAndroid && { sheetCornerRadius: 28 }),
         })}
       >
-        <Stack.Screen name="connected" options={{ animation: "fade", gestureEnabled: false, title: "" }} />
+        <Stack.Screen name="connected" options={{ animation: "fade", gestureEnabled: false, title: "", headerTitle: () => null }} />
         <Stack.Screen
           name="rate-app"
           options={{

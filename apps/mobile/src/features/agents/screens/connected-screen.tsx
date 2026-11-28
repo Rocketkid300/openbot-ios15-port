@@ -1106,17 +1106,18 @@ export function ConnectedScreen({ variant = "screen" }: { variant?: "screen" | "
         <Stack.Screen
           options={{
             headerShown: !onboarding.active,
-            headerLeft: isAndroid && headerActions && !search.open ? () => headerLeading : undefined,
-            headerRight: isAndroid && headerActions && !search.open ? () => headerTrailing : undefined,
+            headerLeft: headerActions && !search.open ? () => headerLeading : undefined,
+            headerRight: headerActions && !search.open ? () => headerTrailing : undefined,
             headerTintColor: foreground,
             headerTransparent: true,
             scrollEdgeEffects: { top: "hidden" },
             title: "",
+            headerTitle: () => null,
           }}
         />
       )}
 
-      {isIOS && headerActions && !pane ? (
+      {false && isIOS && headerActions && !pane ? (
         <>
           <Stack.Toolbar placement="left">
             <Stack.Toolbar.Button icon="sidebar.leading" hidden={search.open} onPress={openDrawer} />
