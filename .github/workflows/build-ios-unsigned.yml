@@ -6,7 +6,8 @@ on:
     branches: [ios15-sdk55]
     paths: ["apps/mobile/**", ".github/workflows/build-ios-unsigned.yml", "patches/**", "package.json", "bun.lock"]
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   build:
