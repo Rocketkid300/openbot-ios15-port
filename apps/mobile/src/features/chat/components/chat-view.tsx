@@ -1281,7 +1281,7 @@ export function ChatView({
                   <ChatEndPullRing pull={endPull} target={target} leadAgentId={channelLeadAgentId} />
                 ) : null}
                 {!voiceOpen && (detached || !atLatest) && motion.historyVisible && messages.length > 0 ? (
-                  <View className="absolute -top-14" style={{ right: insets.right + 16 }}>
+                  <View className="absolute" style={{ right: insets.right + 8, bottom: insets.bottom + 6 }}>
                     <ChatGlassIconButton
                       accessibilityLabel={t("mobile.chat.scrollToLatest")}
                       fallbackBackground={fieldBackground}

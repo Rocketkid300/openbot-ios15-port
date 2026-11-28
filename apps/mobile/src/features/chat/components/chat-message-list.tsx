@@ -1339,7 +1339,15 @@ function ChatListFooter() {
 }
 
 const LIST_HEADER = <ChatListHeader />;
-const LIST_FOOTER = <ChatListFooter />;
+function ComposerSpacer({ height }: { height: SharedValue<number> }) {
+  const style = useAnimatedStyle(() => ({ height: height.get() }));
+  return (
+    <>
+      <ChatListFooter />
+      <Animated.View style={style} />
+    </>
+  );
+}
 const LIST_STYLE = { flex: 1 } as const;
 
 function openingRows(rows: VisibleMessage[]): VisibleMessage[] {
@@ -2117,7 +2125,7 @@ export const ChatMessageList = memo(function ChatMessageList({
         onMomentumScrollEnd={onScrollEndDrag}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={LIST_HEADER}
-        ListFooterComponent={LIST_FOOTER}
+        ListFooterComponent={<ComposerSpacer height={composerHeight} />}
       />
     ),
     [
