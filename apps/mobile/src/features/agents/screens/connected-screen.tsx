@@ -1030,6 +1030,10 @@ export function ConnectedScreen({ variant = "screen" }: { variant?: "screen" | "
                           <Typography.Paragraph align="center" className="text-text-secondary">
                             {t("mobile.agent.home.waitingBody")}
                           </Typography.Paragraph>
+                          {/* DIAGNOSTIC BUILD: show why the server is not connected. Revert after the fix. */}
+                          <Typography.Paragraph align="center" className="text-text-secondary">
+                            {`[diag] state=${activeServer?.state ?? "none"} phase=${activeServer?.recoveryStatus?.phase ?? "none"} msg=${activeServer?.connectionMessage ?? "none"} failure=${activeServer?.connectionFailure ? JSON.stringify(activeServer.connectionFailure).slice(0, 300) : "none"}`}
+                          </Typography.Paragraph>
                         </View>
                       </View>
                     ) : activeAgents.length === 0 ? (
