@@ -184,6 +184,7 @@ function RootNavigator() {
                   headerBackButtonDisplayMode: "minimal",
                   ...headerFontOptions,
                   headerShadowVisible: false,
+                  headerShown: false,
                   headerTransparent: isIOS,
                 }}
               >
@@ -196,6 +197,7 @@ function RootNavigator() {
                     name="scan-qr-code"
                     options={{
                       animation: reducedMotion ? "fade" : "slide_from_right",
+                      headerShown: true,
                       title: t("mobile.app.route.scanQrCode"),
                     }}
                   />

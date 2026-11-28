@@ -618,7 +618,7 @@ export class RemoteTeamDirectoryClient {
     return Effect.acquireUseRelease(
       Effect.sync(() => {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 15_000);
+        const timer = setTimeout(() => controller.abort(), 30_000);
         return { controller, timer };
       }),
       ({ controller }) =>
