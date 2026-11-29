@@ -55,6 +55,7 @@ jobs:
           WS=$(ls -d *.xcworkspace | head -1)
           SCHEME=$(xcodebuild -workspace "$WS" -list -json | python3 -c "import json,sys;s=json.load(sys.stdin)['workspace']['schemes'];print('OpenBot' if 'OpenBot' in s else s[0])")
           echo "scheme=$SCHEME"
+          ( sleep 960; echo "=== WATCHDOG 16min: last 60 log lines ==="; tail -60 "$RUNNER_TEMP/xcb.log"; echo "=== processes ==="; ps -axo pid,etime,command | grep -Ei "xcodebuild|swift|clang|ibtool|actool|metro|node|hermes" | grep -v grep | head -40 ) &
           xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/dd" \
